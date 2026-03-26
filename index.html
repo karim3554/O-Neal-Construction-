@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>O'Neal Construction & Remodeling Services LLC | Houston, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --dark:#111114;--dark2:#1a1a1e;
+  --gold:#C9A84C;--gold-lt:#E0BC6A;--gold-dk:#9E7D30;
+  --cream:#F5F0E6;--cream2:#EAE4D8;
+  --white:#fff;--ink:#1a1a1a;--muted:#7a7165;
+  --bg:#rgba(201,168,76,.22);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.on{opacity:1;transform:none;}
+.rl{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease;}
+.rl.on{opacity:1;transform:none;}
+.rr{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease;}
+.rr.on{opacity:1;transform:none;}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;width:100%;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:20px 6%;transition:all .4s;}
+#nav.sc{background:rgba(17,17,20,.96);backdrop-filter:blur(16px);padding:13px 6%;border-bottom:1px solid rgba(201,168,76,.2);}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-box{width:40px;height:40px;background:var(--gold);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:1rem;color:var(--dark);}
+.logo-txt{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);line-height:1.2;}
+.logo-txt small{font-size:.65rem;font-family:'Inter',sans-serif;font-weight:400;color:rgba(255,255,255,.4);display:block;letter-spacing:.05em;}
+.nav-ul{display:flex;gap:32px;list-style:none;}
+.nav-ul a{text-decoration:none;color:rgba(255,255,255,.65);font-size:.85rem;font-weight:500;transition:color .2s;}
+.nav-ul a:hover{color:var(--gold);}
+.nav-btn{background:var(--gold);color:var(--dark);padding:10px 22px;border-radius:4px;font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s;white-space:nowrap;}
+.nav-btn:hover{background:var(--gold-lt);transform:translateY(-1px);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:3px;}
+.ham span{width:22px;height:2px;background:var(--white);border-radius:2px;display:block;}
+.mob-nav{display:none;position:fixed;inset:0;z-index:998;background:var(--dark);flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+.mob-nav.open{display:flex;}
+.mob-nav a{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;text-decoration:none;color:var(--white);transition:color .2s;}
+.mob-nav a:hover{color:var(--gold);}
+.mob-close{position:absolute;top:22px;right:6%;background:none;border:none;font-size:1.7rem;color:var(--white);cursor:pointer;}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat,
+  linear-gradient(135deg,#0a0a0c,#1a1408 50%,#0d0d10);
+}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,10,.92) 0%,rgba(8,8,10,.7) 55%,rgba(8,8,10,.3) 100%);}
+.hero-c{position:relative;z-index:2;padding:0 6%;max-width:800px;padding-top:100px;}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:100px;padding:6px 16px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;}
+.hero-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,5.6rem);font-weight:900;line-height:1.05;margin-bottom:24px;}
+.hero-h1 .g{color:var(--gold);font-style:italic;}
+.hero-sub{font-size:1rem;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8;max-width:520px;margin-bottom:18px;}
+.hero-trust{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:40px;}
+.ht{display:flex;align-items:center;gap:7px;font-size:.78rem;color:rgba(255,255,255,.5);}
+.ht::before{content:'✓';color:var(--gold);font-weight:700;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-g{background:var(--gold);color:var(--dark);padding:15px 34px;border-radius:4px;border:none;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 6px 24px rgba(201,168,76,.35);}
+.btn-g:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,168,76,.5);}
+.btn-o{background:transparent;color:var(--white);padding:15px 34px;border-radius:4px;border:1px solid rgba(255,255,255,.28);font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:all .2s;}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.05);}
+.goog-float{position:absolute;top:50%;right:5%;transform:translateY(-50%);background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px 24px;z-index:3;animation:float 3.5s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(-50%);}50%{transform:translateY(calc(-50% - 8px));}}
+.gf-s{color:var(--gold);font-size:1rem;letter-spacing:3px;margin-bottom:6px;}
+.gf-n{font-size:1.8rem;font-weight:700;}
+.gf-l{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:3px;}
+.scroll-i{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25);}
+.scroll-i::after{content:'';width:1px;height:36px;background:linear-gradient(to bottom,rgba(201,168,76,.6),transparent);animation:sd 1.8s ease-in-out infinite;}
+@keyframes sd{0%{opacity:0;transform:scaleY(0);transform-origin:top}60%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
+
+/* STRIP */
+.strip{background:var(--dark2);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:18px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.strip-label{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.25);}
+.strip-items{display:flex;align-items:center;gap:36px;flex-wrap:wrap;}
+.strip-item{font-size:.8rem;font-weight:500;color:rgba(255,255,255,.22);letter-spacing:.03em;}
+
+/* SECTION COMMONS */
+.ey{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.ey::before{content:'';width:24px;height:1px;background:var(--gold);}
+h2.st{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:900;line-height:1.12;}
+h2.st em{font-style:italic;color:var(--gold);}
+h2.st.dk{color:var(--ink);}
+h2.st.lt{color:var(--white);}
+
+/* SERVICES */
+#services{background:var(--cream);padding:96px 6%;}
+.svc-intro{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end;margin-bottom:56px;}
+.svc-intro-r p{font-size:.92rem;color:var(--muted);line-height:1.8;border-left:2px solid var(--gold);padding-left:18px;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.sv{background:var(--white);padding:36px 28px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;border-bottom:3px solid transparent;cursor:default;}
+.sv:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.11);border-color:var(--gold);}
+.sv-n{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:900;color:rgba(201,168,76,.1);line-height:1;margin-bottom:16px;transition:color .3s;}
+.sv:hover .sv-n{color:rgba(201,168,76,.22);}
+.sv-ic{width:44px;height:44px;margin-bottom:16px;border:1px solid rgba(201,168,76,.22);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all .3s;}
+.sv:hover .sv-ic{background:rgba(201,168,76,.1);border-color:var(--gold);}
+.sv-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:9px;}
+.sv-desc{font-size:.83rem;color:var(--muted);line-height:1.68;}
+
+/* WHY */
+#why{background:var(--dark);padding:96px 6%;position:relative;overflow:hidden;}
+#why::before{content:'';position:absolute;top:-280px;right:-280px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.055) 0%,transparent 70%);}
+.why-g{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.stats{display:flex;flex-direction:column;}
+.stat{padding:28px 0;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:flex-start;gap:18px;}
+.stat:first-child{border-top:1px solid rgba(255,255,255,.07);}
+.sn{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4.5vw,3.8rem);font-weight:900;color:var(--gold);line-height:1;min-width:92px;}
+.sl{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px;}
+.sd{font-size:.82rem;color:rgba(255,255,255,.35);line-height:1.6;}
+.why-r h2{margin-bottom:20px;}
+.why-body{font-size:.92rem;color:rgba(255,255,255,.5);line-height:1.9;margin-bottom:28px;}
+.quote{background:rgba(201,168,76,.06);border-left:3px solid var(--gold);padding:18px 22px;border-radius:0 5px 5px 0;margin-bottom:32px;}
+.quote p{font-size:.9rem;color:rgba(255,255,255,.65);line-height:1.75;font-style:italic;}
+.quote cite{font-size:.72rem;color:var(--gold);font-style:normal;font-weight:600;letter-spacing:.08em;margin-top:7px;display:block;}
+.wl{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.wl li{display:flex;align-items:center;gap:12px;font-size:.88rem;color:rgba(255,255,255,.6);}
+.wl li::before{content:'';width:16px;height:1px;background:var(--gold);flex-shrink:0;}
+
+/* ABOUT */
+#about{background:var(--cream2);padding:96px 6%;}
+.about-g{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.about-vis{position:relative;}
+.aimg{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;}
+.aimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s;}
+.aimg:hover img{transform:scale(1.03);}
+.aimg-fb{width:100%;height:100%;background:linear-gradient(145deg,#1a1208,#2a1e0c 40%,#0f0d08);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:6rem;font-weight:900;color:rgba(201,168,76,.12);}
+.a-badge{position:absolute;bottom:-16px;right:-16px;background:var(--gold);color:var(--dark);padding:18px 22px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.5;text-align:center;box-shadow:0 8px 28px rgba(201,168,76,.38);}
+.a-est{position:absolute;top:18px;left:18px;background:rgba(17,17,20,.88);backdrop-filter:blur(10px);border:1px solid rgba(201,168,76,.25);padding:11px 15px;border-radius:4px;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--gold);letter-spacing:.05em;}
+.a-est small{font-size:.6rem;font-family:'Inter',sans-serif;color:rgba(255,255,255,.4);display:block;letter-spacing:.1em;text-transform:uppercase;margin-top:2px;}
+.about-c h2{color:var(--ink);margin-bottom:20px;}
+.about-body{font-size:.92rem;color:var(--muted);line-height:1.88;margin-bottom:16px;}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;}
+.tag{display:flex;align-items:center;gap:6px;border:1px solid rgba(158,125,48,.35);padding:7px 14px;border-radius:4px;font-size:.75rem;font-weight:600;letter-spacing:.05em;color:var(--gold-dk);}
+
+/* TESTIMONIALS */
+#testi{background:var(--dark2);padding:96px 6%;}
+.testi-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;flex-wrap:wrap;gap:20px;}
+.testi-hd h2{color:var(--white);}
+.tr{display:flex;align-items:center;gap:14px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);padding:14px 20px;border-radius:8px;}
+.tr-s{font-size:.95rem;color:var(--gold);letter-spacing:3px;}
+.tr-sc{font-size:1.5rem;font-weight:700;}
+.tr-l{font-size:.75rem;color:rgba(255,255,255,.45);}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.tc{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:30px 26px;position:relative;overflow:hidden;transition:all .3s;}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.tc:hover{border-color:rgba(201,168,76,.25);background:rgba(201,168,76,.04);transform:translateY(-4px);}
+.tc:hover::before{transform:scaleX(1);}
+.tc-s{color:var(--gold);font-size:.82rem;letter-spacing:3px;margin-bottom:16px;}
+.tc-q{font-family:'Playfair Display',serif;font-size:3rem;color:var(--gold);opacity:.14;line-height:.6;float:left;margin-right:5px;margin-top:3px;}
+.tc-txt{font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:22px;font-style:italic;}
+.tc-au{display:flex;align-items:center;gap:11px;}
+.tc-av{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:var(--dark);flex-shrink:0;}
+.tc-nm{font-weight:700;font-size:.86rem;}
+.tc-src{font-size:.7rem;color:rgba(255,255,255,.3);margin-top:2px;}
+.tc-gg{position:absolute;top:22px;right:22px;opacity:.18;width:20px;}
+
+/* CONTACT */
+#contact{background:var(--dark);padding:96px 6%;position:relative;overflow:hidden;}
+#contact::after{content:'';position:absolute;right:-180px;bottom:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.045) 0%,transparent 70%);}
+.contact-g{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.cl h2{color:var(--white);margin-bottom:14px;}
+.cl-intro{font-size:.9rem;color:rgba(255,255,255,.45);line-height:1.8;margin-bottom:44px;}
+.ci{display:flex;align-items:flex-start;gap:14px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.ci:first-of-type{border-top:1px solid rgba(255,255,255,.07);}
+.ci-ic{width:38px;height:38px;flex-shrink:0;border:1px solid rgba(201,168,76,.22);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+.ci-l{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:4px;}
+.ci-v{font-size:.9rem;color:rgba(255,255,255,.78);line-height:1.5;}
+.cbox{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:36px 32px;}
+.cbox h3{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;margin-bottom:6px;}
+.cbox-sub{font-size:.82rem;color:rgba(255,255,255,.38);margin-bottom:26px;line-height:1.6;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px;}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:13px;}
+.fg label{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.32);}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:12px 15px;color:var(--white);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.18);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:rgba(201,168,76,.04);}
+.fg select option{background:#1a1a1e;}
+.fg textarea{min-height:106px;resize:vertical;}
+.sbtn{width:100%;padding:15px;border:none;border-radius:4px;cursor:pointer;background:var(--gold);color:var(--dark);font-family:'Inter',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 4px 18px rgba(201,168,76,.3);margin-top:4px;}
+.sbtn:hover{background:var(--gold-lt);transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,168,76,.44);}
+.snote{text-align:center;font-size:.72rem;color:rgba(255,255,255,.22);margin-top:10px;}
+
+/* FOOTER */
+footer{background:#0c0c0f;padding:60px 6% 26px;border-top:1px solid rgba(201,168,76,.15);}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.06);}
+.fb .logo{margin-bottom:14px;display:inline-flex;}
+.ft-tag{font-size:.82rem;color:rgba(255,255,255,.32);line-height:1.7;margin-bottom:18px;max-width:250px;}
+.ft-owned{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(201,168,76,.22);padding:7px 13px;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--gold);}
+.fc h4{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:16px;}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.fc a{text-decoration:none;font-size:.83rem;color:rgba(255,255,255,.42);transition:color .2s;}
+.fc a:hover{color:var(--gold);}
+.fb-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:22px;}
+.fb-bot p,.fb-bot a{font-size:.73rem;color:rgba(255,255,255,.22);text-decoration:none;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .svc-intro,.why-g,.about-g,.contact-g{grid-template-columns:1fr;}
+  .tg{grid-template-columns:1fr;}
+  .svc-grid{grid-template-columns:1fr 1fr;}
+  .ft{grid-template-columns:1fr 1fr;}
+  .goog-float{display:none;}
+  .nav-ul,.nav-btn{display:none;}
+  .ham{display:flex;}
+  .testi-hd{flex-direction:column;align-items:flex-start;}
+  .a-badge{right:0;bottom:-14px;}
+}
+@media(max-width:560px){
+  .svc-grid,.tg{grid-template-columns:1fr;}
+  .hero-btns,.fr{flex-direction:column;}
+  .fr{display:flex;}
+  .ft{grid-template-columns:1fr;}
+  .btn-g,.btn-o{text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <div class="logo-box">ON</div>
+    <div class="logo-txt">O'Neal Construction<small>Houston, TX · Est. 2014</small></div>
+  </a>
+  <ul class="nav-ul">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testi">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Get a Quote</a>
+  <button class="ham" onclick="document.querySelector('.mob-nav').classList.add('open')"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob-nav">
+  <button class="mob-close" onclick="this.closest('.mob-nav').classList.remove('open')">✕</button>
+  <a href="#services" onclick="this.closest('.mob-nav').classList.remove('open')">Services</a>
+  <a href="#why" onclick="this.closest('.mob-nav').classList.remove('open')">Why Us</a>
+  <a href="#about" onclick="this.closest('.mob-nav').classList.remove('open')">About</a>
+  <a href="#testi" onclick="this.closest('.mob-nav').classList.remove('open')">Reviews</a>
+  <a href="#contact" onclick="this.closest('.mob-nav').classList.remove('open')">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-c">
+    <div class="hero-pill">Houston's Trusted Construction Experts</div>
+    <h1 class="hero-h1">We <span class="g">Build.</span><br>We Remodel.<br>We Deliver.</h1>
+    <p class="hero-sub">From kitchen renovations to full home remodels — craftsmanship, honesty, and reliability to every project in Houston, TX.</p>
+    <div class="hero-trust">
+      <div class="ht">Licensed &amp; Insured</div>
+      <div class="ht">Free Estimates</div>
+      <div class="ht">10+ Years Experience</div>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-g">Get a Free Quote →</a>
+      <a href="#services" class="btn-o">View Our Work</a>
+    </div>
+  </div>
+  <div class="goog-float">
+    <div class="gf-s">★★★★★</div>
+    <div class="gf-n">5.0 <span style="font-size:.85rem;font-weight:400;color:rgba(255,255,255,.45)">/5</span></div>
+    <div class="gf-l">38 Google Reviews</div>
+  </div>
+  <div class="scroll-i">Scroll</div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-label">Trusted by Houston homeowners</span>
+  <div class="strip-items">
+    <span class="strip-item">Bathroom Remodeling</span>
+    <span class="strip-item">·</span>
+    <span class="strip-item">Kitchen Renovation</span>
+    <span class="strip-item">·</span>
+    <span class="strip-item">Plumbing &amp; Fixtures</span>
+    <span class="strip-item">·</span>
+    <span class="strip-item">Commercial Construction</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svc-intro reveal">
+    <div>
+      <div class="ey">Master Craftsmanship</div>
+      <h2 class="st dk">What We <em>Do</em></h2>
+    </div>
+    <div class="svc-intro-r"><p>From initial blueprint to final walkthrough, we provide a seamless experience for those who value quality above all else. Every project gets Kenneth's personal attention.</p></div>
+  </div>
+  <div class="svc-grid">
+    <div class="sv reveal"><div class="sv-n">01</div><div class="sv-ic">🚿</div><div class="sv-name">Bathroom Remodeling</div><p class="sv-desc">Transforming daily routines into spa-like sanctuary experiences — tile, fixtures, vanities &amp; full gut renovations.</p></div>
+    <div class="sv reveal"><div class="sv-n">02</div><div class="sv-ic">🍳</div><div class="sv-name">Kitchen Renovation</div><p class="sv-desc">The heart of the home, reimagined for modern culinary lifestyles. Custom cabinets, countertops &amp; layouts.</p></div>
+    <div class="sv reveal"><div class="sv-n">03</div><div class="sv-ic">🔧</div><div class="sv-name">Plumbing &amp; Fixtures</div><p class="sv-desc">Precision engineering behind every luxury fixture and fitting. Sink installs, water lines &amp; full upgrades.</p></div>
+    <div class="sv reveal"><div class="sv-n">04</div><div class="sv-ic">⚡</div><div class="sv-name">Electrical Work</div><p class="sv-desc">Smart home integration and master-level electrical infrastructure. Safe, code-compliant &amp; reliable.</p></div>
+    <div class="sv reveal"><div class="sv-n">05</div><div class="sv-ic">🏠</div><div class="sv-name">Full Home Remodeling</div><p class="sv-desc">Complete structural and aesthetic evolution for your entire estate — from concept to completion.</p></div>
+    <div class="sv reveal"><div class="sv-n">06</div><div class="sv-ic">🏗️</div><div class="sv-name">Commercial Construction</div><p class="sv-desc">Professional spaces designed to inspire growth and productivity. Tenant improvements &amp; office builds.</p></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-g">
+    <div class="stats">
+      <div class="stat reveal"><div class="sn">38+</div><div><div class="sl">Five-Star Reviews</div><div class="sd">A legacy of client satisfaction in the Greater Houston area.</div></div></div>
+      <div class="stat reveal"><div class="sn">10+</div><div><div class="sl">Years of Experience</div><div class="sd">A decade of architectural mastery and building expertise.</div></div></div>
+      <div class="stat reveal"><div class="sn">100%</div><div><div class="sl">On-Time Delivery</div><div class="sd">Respected timelines and managed expectations — every build.</div></div></div>
+    </div>
+    <div class="rr">
+      <div class="ey">The Difference</div>
+      <h2 class="st lt" style="margin-bottom:20px;">Our Integrity is<br><em>Our Foundation</em></h2>
+      <p class="why-body">Under the leadership of Kenneth O'Neal, we prioritize personal accountability over simple project management. Every joint, every wire, and every tile is laid with the same care as if it were our own home.</p>
+      <div class="quote">
+        <p>"I founded this company on one principle — do the job right the first time. Every project gets my personal attention."</p>
+        <cite>— Kenneth O'Neal, Principal Contractor</cite>
+      </div>
+      <ul class="wl">
+        <li>Licensed &amp; fully insured in Texas</li>
+        <li>Transparent pricing — no hidden fees</li>
+        <li>Owner personally oversees every project</li>
+        <li>Flexible scheduling to fit your timeline</li>
+        <li>Black-Owned &amp; community-rooted since 2014</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-g">
+    <div class="about-vis rl">
+      <div class="aimg">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80" alt="Kitchen renovation"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="aimg-fb" style="display:none;">KO</div>
+      </div>
+      <div class="a-est">Est. 2014<small>Houston, TX</small></div>
+      <div class="a-badge">Black-Owned<br>&amp; Operated</div>
+    </div>
+    <div class="rr">
+      <div class="ey">Our Heritage</div>
+      <h2 class="st dk" style="margin-bottom:18px;">Building More Than<br><em>Structures</em></h2>
+      <p class="about-body">Kenneth O'Neal founded O'Neal Construction &amp; Remodeling Services LLC with a singular vision: to bring world-class craftsmanship to the Houston neighborhoods that raised him.</p>
+      <p class="about-body">We are more than contractors — we are partners in your investment. Whether it's a washbowl sink or a full commercial remodel, Kenneth personally oversees every job because your home deserves an owner's attention, not just a crew.</p>
+      <div class="tags">
+        <div class="tag">✓ Licensed &amp; Insured</div>
+        <div class="tag">✓ Free Estimates</div>
+        <div class="tag">✓ Black-Owned Business</div>
+        <div class="tag">✓ Transparent Pricing</div>
+        <div class="tag">✓ Quality Materials</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="testi-hd reveal">
+    <div>
+      <div class="ey">Client Voices</div>
+      <h2 class="st">What Houston <em>Homeowners Say</em></h2>
+    </div>
+    <div class="tr"><div class="tr-s">★★★★★</div><div style="margin-left:8px;"><div class="tr-sc">5.0</div><div class="tr-l">38 Verified Google Reviews</div></div></div>
+  </div>
+  <div class="tg">
+    <div class="tc reveal">
+      <svg class="tc-gg" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      <div class="tc-s">★★★★★</div>
+      <p class="tc-txt"><span class="tc-q">"</span>Mr. Kenneth was able to align his schedule with mine on such short notice. I truly appreciate the professionalism — the washbowl sink installation was flawless.</p>
+      <div class="tc-au"><div class="tc-av">JR</div><div><div class="tc-nm">Jazmine Rider</div><div class="tc-src">Google Review · Verified Client</div></div></div>
+    </div>
+    <div class="tc reveal">
+      <svg class="tc-gg" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      <div class="tc-s">★★★★★</div>
+      <p class="tc-txt"><span class="tc-q">"</span>Kenny was very professional, reliable, and gave high-quality work from start to finish. Everything completed on time and exactly as promised. Highly recommend.</p>
+      <div class="tc-au"><div class="tc-av">EF</div><div><div class="tc-nm">Earin Fritz</div><div class="tc-src">Google Review · Verified Client</div></div></div>
+    </div>
+    <div class="tc reveal">
+      <svg class="tc-gg" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      <div class="tc-s">★★★★★</div>
+      <p class="tc-txt"><span class="tc-q">"</span>O'Neal did a full bathroom remodel for me. Kenneth was forthcoming about every detail — honest, diligent, and the results exceeded my expectations completely.</p>
+      <div class="tc-au"><div class="tc-av">SK</div><div><div class="tc-nm">Shatarra King</div><div class="tc-src">Google Local Guide · Verified Client</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-g">
+    <div class="cl rl">
+      <div class="ey">Get Started</div>
+      <h2 class="st lt" style="margin-bottom:12px;">Ready to Start<br><em>Your Project?</em></h2>
+      <p class="cl-intro">Whether it's a small repair or a complete home remodel, we're here to bring your vision to life. Get a free estimate today.</p>
+      <div class="ci"><div class="ci-ic">📞</div><div><div class="ci-l">Call Directly</div><div class="ci-v">+1 (713) 584-8281</div></div></div>
+      <div class="ci"><div class="ci-ic">📍</div><div><div class="ci-l">Address</div><div class="ci-v">507 N Sam Houston Pkwy E #320<br>Houston, TX 77060</div></div></div>
+      <div class="ci"><div class="ci-ic">🕐</div><div><div class="ci-l">Business Hours</div><div class="ci-v">Mon – Sat: 7:00 AM – 6:00 PM<br>Sunday: Closed</div></div></div>
+      <div class="ci"><div class="ci-ic">⭐</div><div><div class="ci-l">Google Rating</div><div class="ci-v">5.0 Stars · 38 Verified Reviews</div></div></div>
+    </div>
+    <div class="cbox rr">
+      <h3>Request a Free Estimate</h3>
+      <p class="cbox-sub">We'll get back to you within 24 hours with a detailed quote.</p>
+      <div class="fr">
+        <div class="fg"><label>Full Name</label><input type="text" placeholder="John Smith"/></div>
+        <div class="fg"><label>Phone</label><input type="tel" placeholder="(713) 555-1234"/></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="john@example.com"/></div>
+      <div class="fg"><label>Project Type</label>
+        <select>
+          <option value="" disabled selected>Select a service...</option>
+          <option>Bathroom Remodeling</option><option>Kitchen Renovation</option>
+          <option>Plumbing &amp; Fixtures</option><option>Electrical Work</option>
+          <option>Full Home Remodeling</option><option>Commercial Construction</option><option>Other</option>
+        </select>
+      </div>
+      <div class="fg"><label>Project Details</label><textarea placeholder="Tell us about your project..."></textarea></div>
+      <button class="sbtn" onclick="alert('Thank you! Kenneth will be in touch within 24 hours.')">Request Free Estimate →</button>
+      <p class="snote">We'll get back to you within 24 hours</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="fb">
+      <a href="#hero" class="logo" style="margin-bottom:14px;display:inline-flex;">
+        <div class="logo-box">ON</div>
+        <div class="logo-txt">O'Neal Construction<small>Houston, TX</small></div>
+      </a>
+      <p class="ft-tag">Houston's trusted construction &amp; remodeling experts. Craftsmanship, honesty, and reliability to every project.</p>
+      <div class="ft-owned">✦ Black-Owned &amp; Operated</div>
+    </div>
+    <div class="fc"><h4>Services</h4><ul>
+      <li><a href="#services">Bathroom Remodeling</a></li>
+      <li><a href="#services">Kitchen Renovation</a></li>
+      <li><a href="#services">Plumbing &amp; Fixtures</a></li>
+      <li><a href="#services">Electrical Work</a></li>
+      <li><a href="#services">Commercial Construction</a></li>
+    </ul></div>
+    <div class="fc"><h4>Company</h4><ul>
+      <li><a href="#about">About Kenneth</a></li>
+      <li><a href="#why">Why Choose Us</a></li>
+      <li><a href="#testi">Client Reviews</a></li>
+      <li><a href="#contact">Free Estimate</a></li>
+    </ul></div>
+    <div class="fc"><h4>Contact</h4><ul>
+      <li><a href="tel:+17135848281">+1 (713) 584-8281</a></li>
+      <li><a href="#contact">507 N Sam Houston Pkwy E #320</a></li>
+      <li><a href="#contact">Houston, TX 77060</a></li>
+      <li><a href="#contact">Mon–Sat: 7AM – 6PM</a></li>
+    </ul></div>
+  </div>
+  <div class="fb-bot">
+    <p>© 2025 O'Neal Construction &amp; Remodeling Services LLC. All rights reserved.</p>
+    <p>Proudly serving Houston, TX · <a href="tel:+17135848281">+1 (713) 584-8281</a></p>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('sc', scrollY > 60));
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const t = document.querySelector(this.getAttribute('href'));
+    if (!t) return; e.preventDefault();
+    window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - nav.offsetHeight - 8, behavior: 'smooth' });
+    document.querySelector('.mob-nav')?.classList.remove('open');
+  });
+});
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en, i) => {
+    if (en.isIntersecting) { setTimeout(() => en.target.classList.add('on'), i * 65); io.unobserve(en.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+document.querySelectorAll('.reveal,.rl,.rr').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
